@@ -1,5 +1,6 @@
 package tn.esprit.tpfoyer17.services;
 
+import tn.esprit.tpfoyer17.exceptions.ResourceNotFoundException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -33,7 +34,7 @@ public class BlocService implements IBlocService{
     }
     @Override
     public Bloc getBlocById(long idBloc) {
-        return blocRepository.findById(idBloc).get();
+        return blocRepository.findById(idBloc).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idBloc));
     }
     @Override
     public void deleteBloc(long idBloc) {
@@ -46,7 +47,7 @@ public class BlocService implements IBlocService{
 
     @Override
     public Bloc affecterChambresABloc(List<Long> numChambre, long idBloc) {
-        Bloc bloc = blocRepository.findById(idBloc).get();
+        Bloc bloc = blocRepository.findById(idBloc).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idBloc));
         List<Chambre> chambres = (List<Chambre>) chambreRepository.findAllById(numChambre);
         for (Chambre chambre: chambres) {
             chambre.setBloc(bloc);

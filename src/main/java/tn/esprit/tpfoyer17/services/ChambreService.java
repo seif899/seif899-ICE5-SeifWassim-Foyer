@@ -1,5 +1,6 @@
 package tn.esprit.tpfoyer17.services;
 
+import tn.esprit.tpfoyer17.exceptions.ResourceNotFoundException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -31,7 +32,7 @@ public class ChambreService implements IChambreService{
     }
     @Override
     public Chambre getChambreById(long idChambre) {
-        return chambreRepository.findById(idChambre).get();
+        return chambreRepository.findById(idChambre).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idChambre));
     }
     @Override
     public void deleteChambre(long idChambre) {

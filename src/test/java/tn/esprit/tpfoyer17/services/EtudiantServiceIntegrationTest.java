@@ -65,10 +65,11 @@ class EtudiantServiceIntegrationTest {
     void deleteEtudiant_removesFromDatabase() {
         EtudiantDTO created = etudiantService.addEtudiant(newDto("Ben Ali"));
 
-        etudiantService.deleteEtudiant(created.idEtudiant());
+        long id = created.idEtudiant();
 
-        assertFalse(etudiantRepository.existsById(created.idEtudiant()));
-        assertThrows(ResourceNotFoundException.class,
-                () -> etudiantService.getEtudiantById(created.idEtudiant()));
+        etudiantService.deleteEtudiant(id);
+
+        assertFalse(etudiantRepository.existsById(id));
+        assertThrows(ResourceNotFoundException.class, () -> etudiantService.getEtudiantById(id));
     }
 }
