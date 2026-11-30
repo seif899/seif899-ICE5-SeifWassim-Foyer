@@ -164,10 +164,15 @@ pipeline {
                 script {
                     withAws {
                         sh '''
+                            # DB secret is generated once in the cluster: it is never stored in Git or Jenkins
+                            kubectl get secret foyer-db >/dev/null 2>&1 || kubectl create secret generic foyer-db \
+                                --from-literal=mysql-root-password="$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+                                --from-literal=mysql-password="$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
                             kubectl apply -f k8s/
                             kubectl set image deployment/foyer-app foyer-app="$IMAGE_NAME:$RELEASE_VERSION"
-                            kubectl rollout status deployment/foyer-app --timeout=300s
-                            kubectl get pods,svc
+                            kubectl rollout status deployment/foyer-mysql --timeout=300s
+                            kubectl rollout status deployment/foyer-app --timeout=420s
+                            kubectl get pods,svc -o wide
                         '''
                     }
                 }
@@ -191,7 +196,8 @@ pipeline {
 def withAws(Closure body) {
     withCredentials([
             string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
-            string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY')]) {
+            string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY'),
+            string(credentialsId: 'aws-session-token', variable: 'AWS_SESSION_TOKEN')]) {
         withEnv(["AWS_REGION=${params.AWS_REGION}", "AWS_DEFAULT_REGION=${params.AWS_REGION}",
                  "CLUSTER_NAME=${params.CLUSTER_NAME}"]) {
             body()
