@@ -207,7 +207,7 @@ def withAws(Closure body) {
 
 def notifyByEmail(String status) {
     try {
-        emailext(
+        mail(
                 to: 'seifbchini7@gmail.com',
                 subject: "[Jenkins] ${status}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "Build ${env.JOB_NAME} #${env.BUILD_NUMBER} finished with status ${status}.\n${env.BUILD_URL}")
