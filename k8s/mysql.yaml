@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foyer-mysql
+  labels:
+    app: foyer-mysql
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: foyer-mysql
+  template:
+    metadata:
+      labels:
+        app: foyer-mysql
+    spec:
+      containers:
+        - name: foyer-mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: foyer-db
+                  key: mysql-root-password
+            - name: MYSQL_DATABASE
+              value: tpFoyer17
+            - name: MYSQL_USER
+              value: foyer
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: foyer-db
+                  key: mysql-password
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$MYSQL_ROOT_PASSWORD\" --silent"]
+            initialDelaySeconds: 20
+            periodSeconds: 5
+            failureThreshold: 30
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+      volumes:
+        # Demo database: data is lost if the pod restarts (Learner Lab cannot provision persistent EBS volumes).
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: foyer-mysql
+spec:
+  type: ClusterIP
+  selector:
+    app: foyer-mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
