@@ -1,5 +1,6 @@
 package tn.esprit.tpfoyer17.services;
 
+import tn.esprit.tpfoyer17.exceptions.ResourceNotFoundException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -31,7 +32,7 @@ public class UniversiteService implements IUniversiteService{
 
     @Override
     public Universite getUniversiteById(long idUniversite) {
-        return universiteRepository.findById(idUniversite).get();
+        return universiteRepository.findById(idUniversite).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idUniversite));
     }
 
     @Override
@@ -48,13 +49,13 @@ public class UniversiteService implements IUniversiteService{
     @Override
     public Universite affecterFoyerAUniversite(long idFoyer, String nomUniversite) {
         Universite universite = universiteRepository.findByNomUniversite(nomUniversite);
-        universite.setFoyer(foyerRepository.findById(idFoyer).get());
+        universite.setFoyer(foyerRepository.findById(idFoyer).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idFoyer)));
         return universiteRepository.save(universite);
     }
 
     @Override
     public Universite desaffecterFoyerAUniversite(long idUniversite) {
-        Universite universite = universiteRepository.findById(idUniversite).get();
+        Universite universite = universiteRepository.findById(idUniversite).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idUniversite));
         universite.setFoyer(null);
         return universiteRepository.save(universite);
     }

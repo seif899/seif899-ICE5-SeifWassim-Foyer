@@ -1,5 +1,6 @@
 package tn.esprit.tpfoyer17.services;
 
+import tn.esprit.tpfoyer17.exceptions.ResourceNotFoundException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -37,7 +38,7 @@ public class ReservationService implements IReservationService{
 
     @Override
     public Reservation getReservationById(String idReservation) {
-        return reservationRepository.findById(idReservation).get();
+        return reservationRepository.findById(idReservation).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idReservation));
     }
 
     @Override
@@ -74,7 +75,7 @@ public class ReservationService implements IReservationService{
             etudiants.add(etudiantRepository.findByCinEtudiant(cinEtudiant));
             Reservation reservation = Reservation.builder().anneeUniversitaire(new Date()).etudiants((Set<Etudiant>) etudiants).build();
             Chambre chambre = chambreRepository.getForReservation(idBloc);
-            Bloc bloc =blocRepository.findById(idBloc).get();
+            Bloc bloc =blocRepository.findById(idBloc).orElseThrow(() -> new ResourceNotFoundException("Resource not found with id " + idBloc));
             Calendar calendar = Calendar.getInstance();
             calendar.setTime(new Date());
             String idReservation = chambre.getIdChambre()+bloc.getNomBloc()+calendar.get(Calendar.YEAR);
