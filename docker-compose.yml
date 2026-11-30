@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: foyer-compose-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-foyerRoot_2026}
+      MYSQL_DATABASE: tpFoyer17
+      MYSQL_USER: foyer
+      MYSQL_PASSWORD: ${DB_PASSWORD:-foyerPass_2026}
+    volumes:
+      - foyer_compose_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    image: seifbchini/tpfoyer:${APP_VERSION:-latest}
+    build: .
+    container_name: foyer-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/tpFoyer17?useUnicode=true&serverTimezone=UTC
+      DB_USERNAME: foyer
+      DB_PASSWORD: ${DB_PASSWORD:-foyerPass_2026}
+    ports:
+      - "8082:8082"
+
+volumes:
+  foyer_compose_data:
