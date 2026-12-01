@@ -1,0 +1,14 @@
+<header class="topbar">
+  <h1>Foyer Management</h1>
+  <nav>
+    <a routerLink="/foyers" routerLinkActive="active">Foyers</a>
+    <a routerLink="/etudiants" routerLinkActive="active">Students</a>
+  </nav>
+  <span class="status" [class.up]="status() === 'UP'" [class.down]="status() !== 'UP'">
+    API {{ status() }}
+  </span>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
