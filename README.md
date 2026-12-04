@@ -7,7 +7,7 @@ Angular frontend, Git webhook (ngrok) and Jenkins email notifications.
 | Student | Entity | Work |
 |---|---|---|
 | Seif (`seif899`) | Etudiant | logging, DTO, 4 Mockito + 4 integration CRUD tests, CI/CD, infrastructure |
-| Wassim (`Wassim-Hamra`) | Foyer | logging, DTO, 4 Mockito + 4 integration CRUD tests |
+| Wassim (`Wassim-Hamra`) | Foyer | logging, DTO, 4 Mockito + 4 integration CRUD tests, CI/CD, infrastructure |
 
 ## 1. Prerequisites
 Java 17, Maven 3.9, Docker + Compose, Node 22 + Angular CLI 20, Terraform, AWS CLI, kubectl, ngrok.
