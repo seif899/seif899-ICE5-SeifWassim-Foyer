@@ -4,48 +4,42 @@ import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpfoyer17.entities.Etudiant;
-import tn.esprit.tpfoyer17.entities.Etudiant;
-import tn.esprit.tpfoyer17.repositories.EtudiantRepository;
+import tn.esprit.tpfoyer17.dto.EtudiantDTO;
 import tn.esprit.tpfoyer17.services.IEtudiantService;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequestMapping("api/etudiants")
 public class EtudiantController {
+
     IEtudiantService etudiantService;
 
-    EtudiantRepository etudiantRepository;
-
     @PostMapping("add")
-    public Etudiant addEtudiant(@Valid @RequestBody Etudiant etudiant){
-        return etudiantRepository.save(etudiant);
+    public EtudiantDTO addEtudiant(@Valid @RequestBody EtudiantDTO etudiant) {
+        return etudiantService.addEtudiant(etudiant);
     }
 
-
     @GetMapping("getAll")
-    public List<Etudiant> gettingAllEtudiant(){
+    public List<EtudiantDTO> gettingAllEtudiant() {
         return etudiantService.getAllEtudiants();
     }
 
     @GetMapping("get")
-    public Etudiant gettingEtudiant(@RequestParam("idEtudiant") long idEtudiant){
+    public EtudiantDTO gettingEtudiant(@RequestParam("idEtudiant") long idEtudiant) {
         return etudiantService.getEtudiantById(idEtudiant);
     }
 
     @DeleteMapping("delete/{idEtudiant}")
-    public void deletingEtudiant(@PathVariable("idEtudiant") long idEtudiant){
+    public void deletingEtudiant(@PathVariable("idEtudiant") long idEtudiant) {
         etudiantService.deleteEtudiant(idEtudiant);
     }
 
     @PutMapping("update")
-    public Etudiant updatingEtudiant(@RequestBody Etudiant etudiant){
+    public EtudiantDTO updatingEtudiant(@Valid @RequestBody EtudiantDTO etudiant) {
         return etudiantService.updateEtudiant(etudiant);
     }
 }

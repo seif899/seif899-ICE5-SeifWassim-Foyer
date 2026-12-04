@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foyer-app
+  labels:
+    app: foyer-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: foyer-app
+  template:
+    metadata:
+      labels:
+        app: foyer-app
+    spec:
+      containers:
+        - name: foyer-app
+          # The pipeline overrides the tag with the exact build version (kubectl set image).
+          image: seifbchini/tpfoyer:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8082
+          env:
+            - name: DB_URL
+              value: jdbc:mysql://foyer-mysql:3306/tpFoyer17?useUnicode=true&serverTimezone=UTC
+            - name: DB_USERNAME
+              value: foyer
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: foyer-db
+                  key: mysql-password
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=60"
+          readinessProbe:
+            httpGet:
+              path: /tpFoyer17/actuator/health
+              port: 8082
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 18
+          livenessProbe:
+            httpGet:
+              path: /tpFoyer17/actuator/health
+              port: 8082
+            initialDelaySeconds: 120
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 100m
+            limits:
+              memory: 768Mi

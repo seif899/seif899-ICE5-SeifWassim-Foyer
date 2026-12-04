@@ -1,14 +1,13 @@
 package tn.esprit.tpfoyer17.services;
 
-
-import tn.esprit.tpfoyer17.entities.Etudiant;
+import tn.esprit.tpfoyer17.dto.EtudiantDTO;
 
 import java.util.List;
 
 public interface IEtudiantService {
-    Etudiant addEtudiant(Etudiant etudiant);
-    List<Etudiant> getAllEtudiants();
-    Etudiant getEtudiantById(long idEtudiant);
+    EtudiantDTO addEtudiant(EtudiantDTO etudiant);
+    List<EtudiantDTO> getAllEtudiants();
+    EtudiantDTO getEtudiantById(long idEtudiant);
     void deleteEtudiant(long idEtudiant);
-    Etudiant updateEtudiant(Etudiant etudiant);
+    EtudiantDTO updateEtudiant(EtudiantDTO etudiant);
 }
