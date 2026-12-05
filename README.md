@@ -53,7 +53,7 @@ The Jenkins image (JDK 17, Maven, Docker CLI, Terraform, AWS CLI, kubectl) is de
 Excellence: a push on GitHub reaches Jenkins through ngrok (`<ngrok-url>/github-webhook/`), starts the pipeline and an email reports the result.
 
 ## 6. Docker
-`Dockerfile` (JRE 17, non-root). Images are published as `seifbchini/tpfoyer:1.0.<build>` and `latest`.
+`Dockerfile` (JRE 17, non-root). Images are published as `wassimhamra/tpfoyer:1.0.<build>` and `latest`.
 
 ## 7. Terraform and Kubernetes (AWS Learner Lab, us-east-1)
 `terraform/`: EKS cluster + managed node group (2 x t3.medium) in the default VPC, reusing the existing `LabRole`.
