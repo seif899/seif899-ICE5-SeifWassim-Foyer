@@ -16,7 +16,7 @@ services:
       retries: 30
 
   app:
-    image: seifbchini/tpfoyer:${APP_VERSION:-latest}
+    image: wassimhamra/tpfoyer:${APP_VERSION:-latest}
     build: .
     container_name: foyer-app
     depends_on:

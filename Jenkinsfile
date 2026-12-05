@@ -14,7 +14,7 @@ pipeline {
         NEXUS_URL       = 'http://172.17.0.1:8081'
         SONAR_URL       = 'http://172.17.0.1:9000'
         TEST_DB_URL     = 'jdbc:mysql://172.17.0.1:3307/tpFoyer17_test?createDatabaseIfNotExist=true&useUnicode=true&serverTimezone=UTC'
-        IMAGE_NAME      = 'seifbchini/tpfoyer'
+        IMAGE_NAME      = 'wassimhamra/tpfoyer'
         RELEASE_VERSION = "1.0.${env.BUILD_NUMBER}"
     }
 
