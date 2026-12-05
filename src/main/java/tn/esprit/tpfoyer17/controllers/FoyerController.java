@@ -1,49 +1,51 @@
 package tn.esprit.tpfoyer17.controllers;
 
+import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpfoyer17.entities.Foyer;
+import tn.esprit.tpfoyer17.dto.FoyerDTO;
 import tn.esprit.tpfoyer17.services.IFoyerService;
 
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequestMapping("api/foyers")
 public class FoyerController {
+
     IFoyerService foyerService;
 
     @PostMapping("add")
-    public Foyer addingFoyer(@RequestBody Foyer foyer){
+    public FoyerDTO addingFoyer(@Valid @RequestBody FoyerDTO foyer) {
         return foyerService.addFoyer(foyer);
     }
+
     @GetMapping("getAll")
-    public List<Foyer> gettingAllFoyer(){
+    public List<FoyerDTO> gettingAllFoyer() {
         return foyerService.getAllFoyers();
     }
 
     @GetMapping("get")
-    public Foyer gettingFoyer(@RequestParam("idFoyer") long idFoyer){
+    public FoyerDTO gettingFoyer(@RequestParam("idFoyer") long idFoyer) {
         return foyerService.getFoyerById(idFoyer);
     }
 
     @DeleteMapping("delete/{idFoyer}")
-    public void deletingFoyer(@PathVariable("idFoyer") long idFoyer){
+    public void deletingFoyer(@PathVariable("idFoyer") long idFoyer) {
         foyerService.deleteFoyer(idFoyer);
     }
 
     @PutMapping("update")
-    public Foyer updatingFoyer(@RequestBody Foyer foyer){
+    public FoyerDTO updatingFoyer(@Valid @RequestBody FoyerDTO foyer) {
         return foyerService.updateFoyer(foyer);
     }
-    @PostMapping("ajouter-affecter")
-    Foyer ajouterFoyerEtAffecterAUniversite (@RequestBody Foyer foyer, @RequestParam("idUniversite") long idUniversite){
-        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer,idUniversite);
-    }
 
+    @PostMapping("ajouter-affecter")
+    public FoyerDTO ajouterFoyerEtAffecterAUniversite(@Valid @RequestBody FoyerDTO foyer,
+                                                      @RequestParam("idUniversite") long idUniversite) {
+        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer, idUniversite);
+    }
 }
